@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.project_oop_fin.controllers.patientController"
+      prefHeight="600.0" prefWidth="800.0">
+
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Retour au Menu Principal" onAction="#handleReturnToMain"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Gestion des Patients" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    </HBox>
+    <GridPane hgap="10" vgap="10">
+        <Label text="NCIN:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="ncinField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nom et Prénom:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="nomPrenomField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Téléphone:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="telField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Mutuelle:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="mutuelleCombo" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Type Mutuelle:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="typeMutuelleCombo" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Ajouter" onAction="#handleAjouter"/>
+        <Button text="Modifier" onAction="#handleModifier"/>
+        <Button text="Supprimer" onAction="#handleSupprimer"/>
+        <Button text="Rechercher" onAction="#handleRechercher"/>
+    </HBox>
+    <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="ncinColumn" text="NCIN" prefWidth="100"/>
+            <TableColumn fx:id="nomPrenomColumn" text="Nom et Prénom" prefWidth="200"/>
+            <TableColumn fx:id="telColumn" text="Téléphone" prefWidth="100"/>
+            <TableColumn fx:id="mutuelleColumn" text="Mutuelle" prefWidth="100"/>
+            <TableColumn fx:id="typeMutuelleColumn" text="Type Mutuelle" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+</VBox>
